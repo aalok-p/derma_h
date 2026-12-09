@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Derma Co - research case study</title>
+  <meta name="description" content="My user research case study on The Derma Co, built for the Honasa AI Product Intern application.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <header class="topbar">
+    <div class="brand-mark">
+      <div>
+        <div class="brand-name">the derma co</div>
+        <div class="brand-sub">product research case study for honasa</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="role-pill">AI Product Intern application</div>
+      <div class="score-box">
+        <div class="score-label">Plan readiness</div>
+        <div class="score-track"><div class="score-fill" id="scoreFill"></div></div>
+        <div class="score-value" id="scoreValue">0%</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-title">How this is structured</div>
+      <button class="nav-item active" data-panel="brief" id="nav-brief">
+        <span class="nav-num">01</span>
+        <span class="nav-text">
+          <span class="nav-name">The problem</span>
+          <span class="nav-desc">What and why</span>
+        </span>
+        <span class="nav-check" id="check-brief"></span>
+      </button>
+      <button class="nav-item" data-panel="research" id="nav-research">
+        <span class="nav-num">02</span>
+        <span class="nav-text">
+          <span class="nav-name">The research</span>
+          <span class="nav-desc">Workflow and questions</span>
+        </span>
+        <span class="nav-check" id="check-research"></span>
+      </button>
+      <button class="nav-item" data-panel="insights" id="nav-insights">
+        <span class="nav-num">03</span>
+        <span class="nav-text">
+          <span class="nav-name">The findings</span>
+          <span class="nav-desc">Insights and evidence</span>
+        </span>
+        <span class="nav-check" id="check-insights"></span>
+      </button>
+      <button class="nav-item" data-panel="builder" id="nav-builder">
+        <span class="nav-num">04</span>
+        <span class="nav-text">
+          <span class="nav-name">The build</span>
+          <span class="nav-desc">Demo and tradeoffs</span>
+        </span>
+        <span class="nav-check" id="check-builder"></span>
+      </button>
+      <button class="nav-item" data-panel="roadmap" id="nav-roadmap">
+        <span class="nav-num">05</span>
+        <span class="nav-text">
+          <span class="nav-name">The plan</span>
+          <span class="nav-desc">Roadmap and metrics</span>
+        </span>
+        <span class="nav-check" id="check-roadmap"></span>
+      </button>
+
+      <div class="side-card">
+        <div class="side-card-label">Where I used AI</div>
+        <ul class="side-list">
+          <li>Pulled public reviews and community signals fast</li>
+          <li>Clustered raw feedback into themes with evidence</li>
+          <li>Scored bets by impact, confidence, effort</li>
+          <li>Drafted the PRD and shipped a rule-based prototype</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="content">
+      <!-- BRIEF -->
+      <div class="panel active" id="panel-brief">
+        <div class="panel-header">
+          <p class="eyebrow">01 / The problem I picked</p>
+          <h1>users buy actives. they drop off when the routine feels confusing.</h1>
+          <p class="lead">i picked <strong>The Derma Co</strong> (a D2C active skincare brand under Honasa) because i use it myself. my approach here: use ai to move from messy user signals to one clear product bet and a small thing i can actually build and test.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-label">Brand snapshot</div>
+            <ul class="clean-list">
+              <li><strong>Category:</strong> active-led skincare (acne, pigmentation, sunscreen, pores)</li>
+              <li><strong>Parent:</strong> Honasa Consumer</li>
+              <li><strong>Scale signal:</strong> 200+ SKUs, wide distribution (D2C, Nykaa, Flipkart)</li>
+              <li><strong>Proof angle:</strong> "dermatologist-designed", in-vivo tested sunscreen claims</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-label">What I wanted to learn</div>
+            <p class="card-text">why users buy The Derma Co, where they drop off, and what product changes can turn first-time buyers into repeat users.</p>
+            <div class="quote-box">"how can we make active skincare easier to trust and easier to use correctly?"</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Who I looked at</div>
+            <div class="tag-row">
+              <span class="tag">18-30, india</span>
+              <span class="tag">acne / marks</span>
+              <span class="tag">oily skin</span>
+              <span class="tag">new to actives</span>
+              <span class="tag">repeat buyers</span>
+            </div>
+            <p class="card-text small">mix of derma co users, churned users, and competitor users (minimalist, fixderma, dr. sheth's).</p>
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div>
+            <div class="card-label">Step 1 of 5</div>
+            <p class="card-text">this is the problem i started from. next is how i ran the research.</p>
+          </div>
+          <button class="btn-primary" id="confirmBrief">See my research workflow</button>
+        </div>
+      </div>
+      <!-- RESEARCH -->
+      <div class="panel" id="panel-research">
+        <div class="panel-header">
+          <p class="eyebrow">02 / How I ran the research</p>
+          <h1>fast, ai-assisted user research</h1>
+          <p class="lead">i did not run a month-long study. i collected real signals, clustered them with ai, validated the patterns by hand, then made a decision.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-label">My workflow (2-3 hours)</div>
+            <div class="timeline">
+              <div class="step">
+                <div class="step-time">30 min</div>
+                <div class="step-body">
+                  <div class="step-title">Collect signals</div>
+                  <p>i reviewed the derma co site (categories, pdp claims, skin assessment, proof pages), then pulled review/comment signals from nykaa, flipkart, and reddit. saved ~100 snippets into a sheet (source, product, quote, stage).</p>
+                  <div class="step-ai">ai: web search to find the right threads fast</div>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-time">15 min</div>
+                <div class="step-body">
+                  <div class="step-title">Cluster and tag</div>
+                  <p>grouped everything by theme and stage (discover, buy, first use, week 4-8, repurchase), and tagged each as product / education / ops issue so i did not mix different problems into one.</p>
+                  <div class="step-ai">ai: cluster raw feedback and pull evidence quotes</div>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-time">20 min</div>
+                <div class="step-body">
+                  <div class="step-title">Walk the site as a user</div>
+                  <p>i tried the site like a buyer: find a routine for acne marks + oily skin under rs 1200, check layering guidance, check proof on the pdp.</p>
+                  <div class="step-ai">ai: none (manual on purpose)</div>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-time">20 min</div>
+                <div class="step-body">
+                  <div class="step-title">Score and decide</div>
+                  <p>scored the themes on impact, confidence, effort. picked one product bet and wrote the mvp + metrics around it.</p>
+                  <div class="step-ai">ai: draft scoring, prd outline, plain-language summaries</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">The questions I asked</div>
+            <p class="card-text small">my interview script covered four things: trust, choice, usage, and churn. tap the cards to see the ones I actually used.</p>
+            <div class="q-progress"><span id="qCount">0</span> / 8 collected</div>
+            <div class="question-grid" id="questionGrid">
+              <button class="q-card" data-q="1">
+                <span class="q-tag">trust</span>
+                <span class="q-text">What made you try The Derma Co, and what does "dermatologist-designed" mean to you?</span>
+              </button>
+              <button class="q-card" data-q="2">
+                <span class="q-tag">choice</span>
+                <span class="q-text">What concern were you solving and how did you pick the exact product?</span>
+              </button>
+              <button class="q-card" data-q="3">
+                <span class="q-tag">choice</span>
+                <span class="q-text">Was it clear which product fits your skin type and budget?</span>
+              </button>
+              <button class="q-card" data-q="4">
+                <span class="q-tag">usage</span>
+                <span class="q-text">Which actives did you layer together, and did you know what not to mix?</span>
+              </button>
+              <button class="q-card" data-q="5">
+                <span class="q-tag">usage</span>
+                <span class="q-text">How long did you use it, and what result did you expect by week 4 or 8?</span>
+              </button>
+              <button class="q-card" data-q="6">
+                <span class="q-tag">outcome</span>
+                <span class="q-text">If it did not work, what did you blame: product, routine, or consistency?</span>
+              </button>
+              <button class="q-card" data-q="7">
+                <span class="q-tag">churn</span>
+                <span class="q-text">Did you repurchase? What broke trust (texture change, no result, delivery)?</span>
+              </button>
+              <button class="q-card" data-q="8">
+                <span class="q-tag">usability</span>
+                <span class="q-text">Can you find a routine for acne marks + oily skin under rs 1200 on the site?</span>
+              </button>
+            </div>
+            <div class="unlock-note" id="researchUnlock">open 5 of these questions to move to the insights I found.</div>
+          </div>
+        </div>
+      </div>
+      <!-- INSIGHTS -->
+      <div class="panel" id="panel-insights">
+        <div class="panel-header">
+          <p class="eyebrow">03 / What I found</p>
+          <h1>what users are actually saying</h1>
+          <p class="lead">these are the signals i kept, each with the evidence behind it. this is where research turns into a product decision.</p>
+        </div>
+
+        <div class="grid-2 insights-layout">
+          <div class="card">
+            <div class="card-label">My signals (open them)</div>
+            <div class="signal-list">
+              <button class="signal-item active" data-signal="s1">
+                <div class="signal-top">
+                  <span class="signal-name">choice overload</span>
+                  <span class="signal-pill high">high impact</span>
+                </div>
+                <p>users buy for actives + price, but struggle to pick the right one.</p>
+              </button>
+              <button class="signal-item" data-signal="s2">
+                <div class="signal-top">
+                  <span class="signal-name">routine misuse</span>
+                  <span class="signal-pill high">high impact</span>
+                </div>
+                <p>"it did not work" is often wrong layering, too many actives, or wrong timeline.</p>
+              </button>
+              <button class="signal-item" data-signal="s3">
+                <div class="signal-top">
+                  <span class="signal-name">trust breaks on change</span>
+                  <span class="signal-pill med">medium impact</span>
+                </div>
+                <p>texture/packaging changes make repeat buyers doubt what they are getting.</p>
+              </button>
+              <button class="signal-item" data-signal="s4">
+                <div class="signal-top">
+                  <span class="signal-name">proof not at decision point</span>
+                  <span class="signal-pill med">medium impact</span>
+                </div>
+                <p>clinical proof exists, but pdp still feels like offers and generic claims.</p>
+              </button>
+              <button class="signal-item" data-signal="s5">
+                <div class="signal-top">
+                  <span class="signal-name">ops kills goodwill</span>
+                  <span class="signal-pill med">medium impact</span>
+                </div>
+                <p>delivery/support failures erase product trust fast in d2c.</p>
+              </button>
+            </div>
+            <div class="scan-progress"><span id="scanCount">1</span> / 5 scanned</div>
+          </div>
+
+          <div class="card signal-detail" id="signalDetail">
+            <!-- filled by js -->
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div>
+            <div class="card-label">The bet I'm making</div>
+            <p class="card-text"><strong>fix routine confusion and active misuse first.</strong> it has the highest impact on trust, repeat purchase, and support load, and it can start as a rule-based mvp.</p>
+          </div>
+          <button class="btn-primary" id="toBuilder" disabled>Read 4 signals to see what I built</button>
+        </div>
+      </div>
+      <!-- BUILDER -->
+      <div class="panel" id="panel-builder">
+        <div class="panel-header">
+          <p class="eyebrow">04 / What I built</p>
+          <h1>builder view + product owner view</h1>
+          <p class="lead">same problem, two lenses. the builder in me ships a safe routine checker. the product owner in me decides scope, risk, and success.</p>
+        </div>
+
+        <div class="view-toggle">
+          <button class="toggle-btn active" data-view="builder">Builder view</button>
+          <button class="toggle-btn" data-view="po">Product owner view</button>
+        </div>
+
+        <div class="grid-2 builder-layout">
+          <div class="card demo-card">
+            <div class="card-label">Mini demo: can i layer these?</div>
+            <p class="card-text small">this is the small thing i built from the top insight. pick 2 or 3 actives a user might combine and the checker gives a safety call plus a simple starter routine. rule-based on purpose so it is safe and explainable.</p>
+
+            <div class="active-picker" id="activePicker">
+              <label class="pick-item"><input type="checkbox" value="niacinamide"><span class="pick-box"><span class="pick-name">Niacinamide</span><span class="pick-use">marks, oil balance</span></span></label>
+              <label class="pick-item"><input type="checkbox" value="salicylic"><span class="pick-box"><span class="pick-name">Salicylic acid</span><span class="pick-use">acne, clogged pores</span></span></label>
+              <label class="pick-item"><input type="checkbox" value="vitaminc"><span class="pick-box"><span class="pick-name">Vitamin C</span><span class="pick-use">dullness, spots</span></span></label>
+              <label class="pick-item"><input type="checkbox" value="retinol"><span class="pick-box"><span class="pick-name">Retinol</span><span class="pick-use">texture, fine lines</span></span></label>
+              <label class="pick-item"><input type="checkbox" value="kojic"><span class="pick-box"><span class="pick-name">Kojic acid</span><span class="pick-use">pigmentation</span></span></label>
+              <label class="pick-item"><input type="checkbox" value="aha"><span class="pick-box"><span class="pick-name">AHA / Glycolic</span><span class="pick-use">exfoliation, glow</span></span></label>
+            </div>
+
+            <div class="demo-actions">
+              <button class="btn-primary" id="checkCombo">Check routine</button>
+              <button class="btn-ghost" id="resetCombo">Reset</button>
+              <span class="pick-hint" id="pickHint">pick 2-3 actives</span>
+            </div>
+
+            <div class="result-box" id="resultBox">
+              <div class="result-empty">the verdict will show up here.</div>
+            </div>
+          </div>
+
+          <div class="card" id="sideView">
+            <!-- builder view default -->
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div>
+            <div class="card-label">Build status</div>
+            <p class="card-text" id="buildStatusText">run the checker once to see it working.</p>
+          </div>
+          <button class="btn-primary" id="toRoadmap" disabled>Try the checker to see the plan</button>
+        </div>
+      </div>
+      <!-- ROADMAP -->
+      <div class="panel" id="panel-roadmap">
+        <div class="panel-header">
+          <p class="eyebrow">05 / How I'd ship it</p>
+          <h1>turning insight into a plan</h1>
+          <p class="lead">a 30-60-90 day plan i could track as the product owner and ship as the builder.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card roadmap-col">
+            <div class="roadmap-head">
+              <span class="roadmap-phase now">Now</span>
+              <span class="roadmap-time">weeks 1-2</span>
+            </div>
+            <ul class="roadmap-list">
+              <li><strong>ai review mining</strong><span>cluster nykaa/flipkart/reddit signals weekly by sku, theme, stage</span></li>
+              <li><strong>pdp clarity blocks</strong><span>add "best for / not for / when to expect results" on top 20 pdps</span></li>
+              <li><strong>pairing rules</strong><span>publish simple active do/don't combos for top products</span></li>
+              <li><strong>baseline metrics</strong><span>pdp->atc, routine completion, 60-day repeat, complaint rate</span></li>
+            </ul>
+          </div>
+          <div class="card roadmap-col">
+            <div class="roadmap-head">
+              <span class="roadmap-phase next">Next</span>
+              <span class="roadmap-time">weeks 3-6</span>
+            </div>
+            <ul class="roadmap-list">
+              <li><strong>routine builder mvp</strong><span>for acne, pigmentation, oily skin (max 1-2 actives)</span></li>
+              <li><strong>layering checker</strong><span>rule-based safe/caution/avoid with one-line reason</span></li>
+              <li><strong>4-week coaching</strong><span>whatsapp/app nudges at day 7/14/28 with check-ins</span></li>
+              <li><strong>a/b test</strong><span>pdp with proof+timeline vs control</span></li>
+            </ul>
+          </div>
+          <div class="card roadmap-col">
+            <div class="roadmap-head">
+              <span class="roadmap-phase later">Later</span>
+              <span class="roadmap-time">weeks 7-12</span>
+            </div>
+            <ul class="roadmap-list">
+              <li><strong>personalized routines</strong><span>use profile + check-ins + purchase history</span></li>
+              <li><strong>version notes</strong><span>"what changed" cards for formula/texture updates</span></li>
+              <li><strong>progress tracker</strong><span>opt-in routine log with privacy-first consent</span></li>
+              <li><strong>internal voc digest</strong><span>ai summary for product, cx, qa by sku/theme/batch</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-label">Success metrics (pilot targets)</div>
+            <div class="metrics">
+              <div class="metric"><div class="metric-val">35%+</div><div class="metric-name">routine builder completion</div></div>
+              <div class="metric"><div class="metric-val">+10-15%</div><div class="metric-name">guided pdp to add-to-cart</div></div>
+              <div class="metric"><div class="metric-val">60%+</div><div class="metric-name">week-2 routine adherence</div></div>
+              <div class="metric"><div class="metric-val">+20%</div><div class="metric-name">"felt confident buying this"</div></div>
+              <div class="metric"><div class="metric-val">+8-12%</div><div class="metric-name">60-day repeat purchase</div></div>
+              <div class="metric"><div class="metric-val">-15%</div><div class="metric-name">irritation-related negative reviews</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Builder + PO summary</div>
+            <div class="summary-block">
+              <div class="summary-row"><span class="summary-role">Builder</span><p>ship rule-based checker, event tracking, and pdp content blocks. keep logic explainable. add llm only for plain-language "why".</p></div>
+              <div class="summary-row"><span class="summary-role">Product owner</span><p>own problem, scope, guardrails, and metrics. pick top 3 concerns, define "safe" rules with derm reviewer, and decide go/no-go from a/b results.</p></div>
+              <div class="summary-row"><span class="summary-role">AI role</span><p>compress research time (cluster, tag, summarize), power internal voc digest, and generate safe routine explanations with guardrails.</p></div>
+            </div>
+            <div class="final-note" id="finalNote">run the checker to see the whole loop close.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span> case study for the honasa ai product intern role</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
